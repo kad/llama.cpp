@@ -14974,6 +14974,13 @@ static std::vector<std::unique_ptr<test_case>> make_test_cases_eval() {
         }
     }
 
+    // Mid-size batches with a long k and few tiles (split-K).
+    for (ggml_type type_a : { GGML_TYPE_F16, GGML_TYPE_Q4_0, GGML_TYPE_Q8_0, GGML_TYPE_Q4_K }) {
+        for (int n : { 33, 64, 96, 256, 512 }) {
+            test_cases.emplace_back(new test_mul_mat(type_a, GGML_TYPE_F32, 288, n, 8192, { 1, 1 }, { 1, 1 }));
+        }
+    }
+
     // The SYCL backend picks between one and two output rows per subgroup by row count when there
     // are two destination columns (Q4_K_MMVQ_ROW_PAIR_MIN_NROWS in ggml-sycl/mmvq.cpp). Cover both
     // sides of that boundary, including an odd row count above it for the row-pair tail.
