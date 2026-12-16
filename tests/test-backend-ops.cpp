@@ -14974,9 +14974,9 @@ static std::vector<std::unique_ptr<test_case>> make_test_cases_eval() {
         }
     }
 
-    // Mid-size batches with a long k and few tiles (split-K).
+    // Mid-size batches with a long k and few tiles (mat-vec columns and split-K).
     for (ggml_type type_a : { GGML_TYPE_F16, GGML_TYPE_Q4_0, GGML_TYPE_Q8_0, GGML_TYPE_Q4_K }) {
-        for (int n : { 33, 64, 96, 256, 512 }) {
+        for (int n : { 12, 16, 33, 64, 96, 256, 512 }) {
             test_cases.emplace_back(new test_mul_mat(type_a, GGML_TYPE_F32, 288, n, 8192, { 1, 1 }, { 1, 1 }));
         }
     }
